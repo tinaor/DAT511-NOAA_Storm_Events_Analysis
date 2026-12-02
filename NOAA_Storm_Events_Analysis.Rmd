@@ -1,0 +1,13 @@
+---
+title: "Analysis of U.S. Storm Events in 2026"
+author: "Tina Or"
+date: "Fall 2026"
+output: html_document:
+  toc: true
+  toc_depth: 2
+  numer_sections: true
+---
+
+# Synopsis
+
+# Data Processing
