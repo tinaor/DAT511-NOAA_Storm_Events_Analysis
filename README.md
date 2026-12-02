@@ -27,8 +27,8 @@ DAT511-NOAA_Storm_Events_Analysis/
 │       └── StormEvents_joined_data.csv
 ├── R/
 │   └── 01_load_and_join_data.R
-└── figures/
-├── README.md
+├── figures/
+└── README.md
 ```
 
 ## Reproducing the Analysis
