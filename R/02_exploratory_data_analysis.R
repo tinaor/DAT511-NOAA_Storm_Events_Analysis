@@ -1,25 +1,6 @@
 # 02 - EXPLORATORY DATA ANALYSIS
 
-# install required packages (if necessary)
-required_packages <- c("dplyr", "readr", "ggplot2",
-                       "patchwork")
-for (package in required_packages) {
-  if (!requireNamespace(package, quietly = TRUE)) {
-    install.packages(package)
-  }
-}
-
-# load required packages
-library(dplyr)
-library(readr)
-library(ggplot2)
-library(patchwork)
-
-# load the original details dataset
-details <- read_csv("data/processed/StormEvents_details_processed.csv",
-                    show_col_types = FALSE)
-
-# examine the frequency of each storm event type
+# count the frequency of each storm event type
 event_type_summary <- details %>%
   count(EVENT_TYPE, name = "total_events", sort = TRUE)
 
@@ -27,7 +8,7 @@ print(event_type_summary, n = 10)
 
 # create a summary of the 10 most frequent event types
 top_10_events <- event_type_summary %>%
-  slice_max(total_events, n = 10) %>%
+  slice_max(order_by = total_events, n = 10, with_ties = FALSE) %>%
   arrange(total_events)
 
 # create a horizontal bar chart
@@ -138,6 +119,8 @@ state_totals <- state_event_summary %>%
   ) %>%
   arrange(desc(total_events))
 
+print(state_totals, n = 10)
+
 # identify top 10 most frequent event types
 top_10_event_types <- event_type_summary %>%
   slice_head(n = 10)
@@ -158,7 +141,7 @@ states_heatmap <- ggplot(
                       high = "darkred",
                       name = "Total Events") +
   labs(title = "Storm Event Distribution Across the United States in 2026",
-       subtitle = "Top 10 event frequencies by state, descending order",
+       subtitle = "Top 10 event frequencies across all states, descending order",
        x = "State", y = "Event Type") + 
   theme_minimal() +
   theme(axis.text.x = element_text(

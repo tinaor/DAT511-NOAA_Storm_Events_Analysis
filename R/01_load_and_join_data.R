@@ -1,17 +1,5 @@
 # 01 - LOAD AND JOIN DATA
 
-# install required packages (if necessary)
-required_packages <- c("dplyr", "readr")
-for (package in required_packages) {
-  if (!requireNamespace(package, quietly = TRUE)) {
-    install.packages(package)
-  }
-}
-
-# load required packages
-library(dplyr)
-library(readr)
-
 # define the folder path
 folder_path <- "data/raw"
 
@@ -24,9 +12,9 @@ locations_file <- file.path(folder_path,
                             "StormEvents_locations-ftp_v1.0_d2026_c20261119.csv")
 
 # load the CSV into R
-details <- read_csv(details_file)
-fatalities <- read_csv(fatalities_file)
-locations <- read_csv(locations_file)
+details <- read_csv(details_file, show_col_types = FALSE)
+fatalities <- read_csv(fatalities_file, show_col_types = FALSE)
+locations <- read_csv(locations_file, show_col_types = FALSE)
 
 # check the data
 dim(details)
@@ -122,7 +110,7 @@ details %>%
 # join the three NOAA datasets by EVENT_ID
 joined_data <- details %>%
   left_join(locations, by = "EVENT_ID") %>%
-  left_join(fatalities, by = "EVENT_ID")
+  left_join(fatalities, by = "EVENT_ID", relationship = "many-to-many")
 
 # check the joined dataset
 dim(joined_data)
@@ -139,4 +127,3 @@ file.exists(output_file)
 
 # view the first six rows of the joined data
 print(head(joined_data))
-

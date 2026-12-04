@@ -3,10 +3,28 @@
 # Tina Or
 
 # MAIN R FILE
-# Run the complete project workflow
+# Runs the complete project workflow
 
-# Clear the environment before running
+# clear the environment before running
 rm(list = ls())
+
+# install required packages (if necessary)
+required_packages <- c("dplyr", "readr", "ggplot2", "patchwork",
+                       "tidyr", "scales")
+
+for (package in required_packages) {
+  if (!requireNamespace(package, quietly = TRUE)) {
+    install.packages(package)
+  }
+}
+
+# load required packages
+library(dplyr)
+library(readr)
+library(ggplot2)
+library(patchwork)
+library(tidyr)
+library(scales)
 
 # Step 1: Load, clean, and join the NOAA data
 source("R/01_load_and_join_data.R")
